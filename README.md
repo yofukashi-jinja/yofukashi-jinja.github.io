@@ -4,6 +4,7 @@ YouTubeチャンネル「夜更かし神社の社務所」の公式ホームペ�
 
 - トップページ：`index.html`
 - おみくじ：`omikuji/`
+- もろきゅう育成ゲーム：`morokyuu/`
 - 動画一覧：`omikuji/videos.json`
 - 動画一覧の自動更新：`.github/workflows/update-videos.yml`
 
