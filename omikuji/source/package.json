@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "react": "19.2.5",
+    "react-dom": "19.2.5"
+  },
+  "devDependencies": {
+    "bun-plugin-tailwind": "0.0.15",
+    "tailwindcss": "4.1.13"
+  },
+  "name": "yofukashi-omikuji-static",
+  "private": true,
+  "scripts": {
+    "build": "bun build.mjs"
+  },
+  "type": "module"
+}

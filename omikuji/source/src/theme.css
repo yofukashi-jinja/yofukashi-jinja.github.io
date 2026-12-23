@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@source "./App.tsx";
+@source "./main.tsx";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+/* 夜の社務所: light mode is a pale dawn wash, dark mode the deep indigo
+   night the shrine office is famous for. The hero illustration stays night
+   in both. */
+:root {
+  color-scheme: light dark;
+  --bg: #e8e4f2;
+  --surface: #f5f1e6;
+  --text: #232038;
+  --dim: #5d5a75;
+  --border: #cfc8e0;
+  --accent: #c73e2e;
+  --on-accent: #fff7ea;
+  --lantern: #e8862e;
+  --gold: #a87f2a;
+  --paper: #f7efdb;
+  --paper-text: #2b2118;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1226;
+    --surface: #1a2138;
+    --text: #ece5d3;
+    --dim: #9aa3b8;
+    --border: #2e3757;
+    --accent: #e0563a;
+    --on-accent: #fff7ea;
+    --lantern: #f09a3e;
+    --gold: #d4af5a;
+    --paper: #f7efdb;
+    --paper-text: #2b2118;
+  }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
+
+.font-mincho {
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho",
+    "YuMincho", "Noto Serif JP", "MS PMincho", serif;
+}
+
+.vertical-rl {
+  writing-mode: vertical-rl;
+}
+
+/* おみくじ筒を振る */
+@keyframes omikuji-shake {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  20% { transform: rotate(-7deg) translateY(-6px); }
+  40% { transform: rotate(6deg) translateY(2px); }
+  60% { transform: rotate(-5deg) translateY(-4px); }
+  80% { transform: rotate(4deg) translateY(1px); }
+}
+.animate-shake {
+  animation: omikuji-shake 0.45s ease-in-out;
+}
+
+/* 棒が筒からせり上がる */
+@keyframes stick-rise {
+  from { transform: translateY(46px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.animate-stick {
+  animation: stick-rise 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+/* 御神籤の紙が開く */
+@keyframes paper-open {
+  from { transform: scaleY(0.12); opacity: 0; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+.animate-paper {
+  transform-origin: top center;
+  animation: paper-open 0.65s cubic-bezier(0.25, 0.9, 0.35, 1) both;
+}
+
+@keyframes fade-up {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.animate-fade-up {
+  animation: fade-up 0.5s ease-out both;
+}
+
+/* 提灯の灯りのゆらめき */
+@keyframes lantern-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.95; }
+}
+.animate-glow {
+  animation: lantern-glow 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shake,
+  .animate-stick,
+  .animate-paper,
+  .animate-fade-up,
+  .animate-glow {
+    animation: none;
+  }
+}

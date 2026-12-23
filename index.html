@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="神様たちが寝静まる夜も、社務所は開いている。YouTubeチャンネル「夜更かし神社の社務所」の公式ホームページ。">
+  <link rel="icon" href="./omikuji/assets/night-shrine.webp" type="image/webp">
+  <title>夜更かし神社の社務所 公式ホームページ</title>
+  <style>
+    :root {
+      --ink: #fff7e8;
+      --muted: #d8cbb7;
+      --gold: #e8bd72;
+      --vermillion: #c8432b;
+      --panel: rgba(16, 18, 34, .78);
+      --line: rgba(232, 189, 114, .38);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      color: var(--ink);
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+      background: #090b18;
+    }
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      padding: 56px 20px 72px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: url("./omikuji/assets/night-shrine.webp") center / cover no-repeat;
+      transform: scale(1.02);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(5,7,18,.28), rgba(5,7,18,.72) 72%, #090b18),
+        radial-gradient(circle at 50% 38%, transparent 0 28%, rgba(5,7,18,.58) 78%);
+    }
+    .hero-inner {
+      width: min(880px, 100%);
+      text-align: center;
+      text-shadow: 0 3px 24px rgba(0,0,0,.8);
+    }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--gold);
+      font-size: clamp(.82rem, 2.6vw, 1rem);
+      letter-spacing: .42em;
+      text-indent: .42em;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.7rem, 10vw, 6.8rem);
+      line-height: 1.16;
+      font-weight: 600;
+      letter-spacing: .08em;
+    }
+    h1 span { display: block; }
+    .official {
+      margin: 22px 0 0;
+      font-size: clamp(1rem, 3.4vw, 1.35rem);
+      letter-spacing: .5em;
+      text-indent: .5em;
+      color: #ffe9bd;
+    }
+    .lead {
+      margin: 30px auto 0;
+      max-width: 38em;
+      color: #f3e7d2;
+      font-size: clamp(1rem, 3vw, 1.18rem);
+      line-height: 2;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 38px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 14px 28px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(12,14,28,.72);
+      text-decoration: none;
+      letter-spacing: .12em;
+      backdrop-filter: blur(10px);
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .button:hover, .button:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: rgba(38,31,38,.88);
+    }
+    .button.primary {
+      border-color: rgba(255,190,145,.7);
+      background: linear-gradient(135deg, #a92f20, var(--vermillion));
+      box-shadow: 0 12px 34px rgba(200,67,43,.34);
+    }
+    main {
+      width: min(1040px, calc(100% - 40px));
+      margin: -34px auto 0;
+      position: relative;
+      z-index: 1;
+      padding-bottom: 72px;
+    }
+    section {
+      margin-top: 28px;
+      padding: clamp(26px, 5vw, 46px);
+      border: 1px solid rgba(232,189,114,.24);
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(28,30,52,.92), var(--panel));
+      box-shadow: 0 24px 70px rgba(0,0,0,.34);
+    }
+    h2 {
+      margin: 0 0 18px;
+      font-size: clamp(1.45rem, 4vw, 2rem);
+      letter-spacing: .14em;
+      font-weight: 600;
+    }
+    h2::after {
+      content: "";
+      display: block;
+      width: 54px;
+      height: 2px;
+      margin-top: 14px;
+      background: var(--vermillion);
+    }
+    p { line-height: 2; color: #eadfc9; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .card {
+      display: block;
+      padding: 26px;
+      border: 1px solid rgba(232,189,114,.22);
+      border-radius: 20px;
+      color: inherit;
+      text-decoration: none;
+      background: rgba(255,247,232,.045);
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-3px);
+      border-color: rgba(232,189,114,.58);
+      background: rgba(255,247,232,.08);
+    }
+    .card strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 1.28rem;
+      letter-spacing: .1em;
+    }
+    .card span { color: var(--muted); line-height: 1.9; }
+    .videos {
+      display: grid;
+      gap: 12px;
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .videos a {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border: 1px solid rgba(232,189,114,.18);
+      border-radius: 16px;
+      color: var(--ink);
+      text-decoration: none;
+      background: rgba(0,0,0,.18);
+    }
+    .videos a:hover, .videos a:focus-visible { border-color: rgba(232,189,114,.55); }
+    .number { color: var(--gold); font-size: .9rem; letter-spacing: .16em; }
+    .arrow { color: var(--gold); }
+    .note { color: var(--muted); font-size: .94rem; }
+    footer {
+      padding: 34px 20px 46px;
+      text-align: center;
+      color: #aa9d88;
+      letter-spacing: .14em;
+      line-height: 2;
+    }
+    @media (max-width: 680px) {
+      .hero { padding-top: 42px; }
+      .cards { grid-template-columns: 1fr; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .videos a { grid-template-columns: 1fr auto; }
+      .number { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button, .card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">YOFUKASHI JINJA</p>
+      <h1><span>夜更かし神社の</span><span>社務所</span></h1>
+      <p class="official">公式ホームページ</p>
+      <p class="lead">神様たちが寝静まる夜も、社務所は開いている。<br>神社や神様、目に見えない世界の話を、夜更かしの時間にお届けします。</p>
+      <nav class="actions" aria-label="主な入口">
+        <a class="button primary" href="./omikuji/">おみくじを引く</a>
+        <a class="button" href="https://www.youtube.com/@yofukashi-jinja" target="_blank" rel="noopener">YouTubeで観る</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="about-title">
+      <h2 id="about-title">社務所について</h2>
+      <p>「夜更かし神社の社務所」は、神社・神様・スピリチュアルな話題を中心に語るYouTubeチャンネルです。眠れない夜や、少し不思議な話を聞きたい時に、ふらりと立ち寄れる場所を目指しています。</p>
+      <div class="cards">
+        <a class="card" href="./omikuji/">
+          <strong>社務所のおみくじ</strong>
+          <span>願い事を選んで筒を振ると、今夜の籤とおすすめの回が出ます。</span>
+        </a>
+        <a class="card" href="https://www.youtube.com/@yofukashi-jinja" target="_blank" rel="noopener">
+          <strong>YouTubeチャンネル</strong>
+          <span>これまでの配信や動画は、YouTubeのチャンネルページからご覧いただけます。</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="latest-title">
+      <h2 id="latest-title">新しい動画</h2>
+      <p class="note" id="video-status">動画一覧を読み込んでいます。</p>
+      <ol class="videos" id="video-list"></ol>
+    </section>
+  </main>
+
+  <footer>
+    夜更かし神社の社務所<br>
+    神様たちが寝静まる夜も、社務所は開いている。
+  </footer>
+
+  <script>
+    const list = document.getElementById("video-list");
+    const status = document.getElementById("video-status");
+
+    fetch("./omikuji/videos.json", { cache: "no-cache" })
+      .then((response) => {
+        if (!response.ok) throw new Error(`videos.json: ${response.status}`);
+        return response.json();
+      })
+      .then((data) => {
+        const videos = Array.isArray(data.videos) ? data.videos.slice(0, 5) : [];
+        if (!videos.length) throw new Error("empty");
+        status.textContent = data.updatedAt
+          ? `動画一覧の最終更新：${new Date(data.updatedAt).toLocaleDateString("ja-JP")}`
+          : "最新の動画はこちらです。";
+        for (const [index, video] of videos.entries()) {
+          const item = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = `https://www.youtube.com/watch?v=${encodeURIComponent(video.videoId)}`;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.innerHTML = `<span class="number">${String(index + 1).padStart(2, "0")}</span><span></span><span class="arrow" aria-hidden="true">→</span>`;
+          link.children[1].textContent = video.title;
+          item.append(link);
+          list.append(item);
+        }
+      })
+      .catch(() => {
+        status.innerHTML = '動画一覧を読み込めませんでした。<a href="https://www.youtube.com/@yofukashi-jinja" target="_blank" rel="noopener">YouTubeチャンネル</a>からご覧ください。';
+      });
+  </script>
+</body>
+</html>
