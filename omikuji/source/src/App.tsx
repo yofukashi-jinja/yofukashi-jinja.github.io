@@ -400,7 +400,7 @@ export function App() {
                       title={recommended.video.title}
                       loading="lazy"
                       sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-                      referrerPolicy="no-referrer"
+                      referrerPolicy="strict-origin-when-cross-origin"
                       allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
                       allowFullScreen
                       className="absolute inset-0 h-full w-full border-0"
