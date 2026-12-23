@@ -149,7 +149,7 @@
     p { line-height: 2; color: #eadfc9; }
     .cards {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
       gap: 18px;
       margin-top: 24px;
     }
@@ -227,6 +227,7 @@
       <p class="lead">神様たちが寝静まる夜も、社務所は開いている。<br>神社や神様、目に見えない世界の話を、夜更かしの時間にお届けします。</p>
       <nav class="actions" aria-label="主な入口">
         <a class="button primary" href="./omikuji/">おみくじを引く</a>
+        <a class="button" href="./morokyuu/">もろきゅうを育てる</a>
         <a class="button" href="https://www.youtube.com/@yofukashi-jinja" target="_blank" rel="noopener">YouTubeで観る</a>
       </nav>
     </div>
@@ -240,6 +241,10 @@
         <a class="card" href="./omikuji/">
           <strong>社務所のおみくじ</strong>
           <span>願い事を選んで筒を振ると、今夜の籤とおすすめの回が出ます。</span>
+        </a>
+        <a class="card" href="./morokyuu/">
+          <strong>もろきゅう育成ゲーム</strong>
+          <span>社務所のマスコット「もろきゅう」を、携帯育成ゲーム機の中でお世話できます。</span>
         </a>
         <a class="card" href="https://www.youtube.com/@yofukashi-jinja" target="_blank" rel="noopener">
           <strong>YouTubeチャンネル</strong>
