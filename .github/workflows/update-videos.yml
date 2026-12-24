@@ -1,0 +1,40 @@
+name: Update videos.json
+
+on:
+  schedule:
+    # Daily at 15:00 UTC = 00:00 JST (GitHub Actions cron is in UTC).
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-videos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install yt-dlp
+        run: pip install yt-dlp
+
+      - name: Update videos.json
+        run: python omikuji/update_videos.py
+
+      - name: Commit videos.json if changed
+        run: |
+          if git diff --quiet -- omikuji/videos.json; then
+            echo "omikuji/videos.json unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add omikuji/videos.json
+          git commit -m "Update videos.json"
+          git push
